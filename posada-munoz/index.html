@@ -433,8 +433,14 @@ function espuma(){const r=$('chevebtn').getBoundingClientRect(),x0=r.left+r.widt
  for(let i=0;i<38;i++){const g=document.createElement('div');g.className='gota';const z=6+Math.random()*14;g.style.width=g.style.height=z+'px';g.style.left=x0+'px';g.style.top=y0+'px';document.body.appendChild(g);
   if(g.animate&&!quieto){const dx=(Math.random()-.5)*innerWidth*.9,up=120+Math.random()*220,fall=innerHeight*.6;
    const a=g.animate([{transform:'translate(0,0) scale(.4)',opacity:1},{transform:`translate(${dx*.6}px,${-up}px) scale(1)`,opacity:1,offset:.35},{transform:`translate(${dx}px,${fall}px) scale(.8)`,opacity:0}],{duration:1500+Math.random()*900,delay:Math.random()*250,easing:'cubic-bezier(.2,.7,.4,1)'});a.onfinish=()=>g.remove()}else g.remove()}}
+// Movimiento que no depende de la configuración de animaciones del equipo (PC incluida)
+const FR_AGITA=[{transform:'rotate(0)'},{transform:'rotate(-16deg) translateY(-6px)',offset:.15},{transform:'rotate(14deg) translateY(-10px)',offset:.35},{transform:'rotate(-10deg) translateY(-4px)',offset:.55},{transform:'rotate(6deg)',offset:.75},{transform:'rotate(0)'}];
+function sacude(b){if(b.animate)b.animate(FR_AGITA,{duration:550,easing:'ease-in-out'})}
+// En PC (mouse, sin pantalla táctil) el caguamón se mece solito para invitar a agitarlo
+(function(){const b=$('chevebtn');if(!b||!b.animate)return;const pc=window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches;if(!pc)return;
+ setInterval(()=>{if(golpes>=3||document.hidden)return;b.animate([{transform:'rotate(0)'},{transform:'rotate(-7deg) translateY(-3px)',offset:.25},{transform:'rotate(6deg) translateY(-4px)',offset:.55},{transform:'rotate(-3deg)',offset:.8},{transform:'rotate(0)'}],{duration:1100,easing:'ease-in-out'})},2600)})();
 $('chevebtn').addEventListener('click',()=>{if(golpes>=3)return;golpes++;const b=$('chevebtn');document.querySelectorAll('.golpes i').forEach((x,i)=>x.classList.toggle('si',i<golpes));
- b.classList.remove('agita');void b.offsetWidth;b.classList.add('agita');
+ b.classList.remove('agita');void b.offsetWidth;b.classList.add('agita');sacude(b);
  if(golpes===3){setTimeout(()=>{b.classList.add('abierta');espuma();$('salud').textContent=E.textoCheve||'¡Salud!';b.setAttribute('aria-label','El caguamón ya está destapado')},450)}});
 
 // Villancico "Noche de paz" (dominio público) con Web Audio, sonido de caja de música
