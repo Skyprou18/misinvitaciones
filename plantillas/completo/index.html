@@ -77,7 +77,7 @@ var EVENTO = {
   botonNo: 'Ahora no puedo',
   hoja: 'https://script.google.com/macros/s/AKfycbwlzqUWq0hZID4CMKxUZD-t-_3QaoitcummRUB9ZsSXYLoE_Vgb99xOHMAujHNZNecD/exec',          // link /exec de la hoja maestra: es el mismo para todos los clientes
   evento: 'plantilla-completo',  // nombre de la pestaña de este cliente: minúsculas, números y guiones
-  whatsapp: '19565633215',  // respaldo si no hay hoja: código de país + número, sin + ni espacios
+  whatsapp: '19565633215',  // WhatsApp del anfitrión (código de país + número, sin + ni espacios): si la hoja falla, el invitado confirma por aquí
 
   // Extras del paquete Completo (pon false para quitar cada uno)
   encuestaCanciones: true,   // campo "¿Qué canción no puede faltar?" (llega a la hoja como cancion)
@@ -260,6 +260,7 @@ textarea{resize:vertical}
 form .btn{width:100%;background:var(--rojo);color:#fff}
 form .btn:disabled{opacity:.6}
 #msg{margin:14px 0 0;font-weight:600;min-height:1.4em}
+.fallo{margin:12px 0 0}.fallo a{display:block;text-align:center;background:#25d366;color:#0b2e13;font-weight:800;text-decoration:none;border:3px solid var(--tinta);border-radius:16px;padding:14px;box-shadow:0 5px 0 var(--tinta)}
 .anuncio{margin:12px 0 0;font-size:15px;border-top:2px dashed #d8cbb0;padding-top:12px}
 .anuncio a{color:var(--verde);font-weight:800}
 
@@ -389,6 +390,7 @@ form .btn:disabled{opacity:.6}
       </div>
       <button class="btn" id="enviar" type="submit">Confirmar</button>
       <p id="msg" role="status"></p>
+      <p class="fallo" id="fallo" hidden><a id="falloLink" target="_blank" rel="noopener">Mandar mi respuesta por WhatsApp</a></p>
       <div class="despues" id="despues" hidden>
         <p>Que no se te pase</p>
         <a class="btn" id="calbtn" target="_blank" rel="noopener">Agregar recordatorio a mi calendario</a>
@@ -539,7 +541,12 @@ function botonesDespues(){if(E.botonesDespues===false)return;
  $('despues').hidden=false}
 function anuncio(){if(!E.anuncioWhatsapp)return;const a=$('anuncioLink');a.textContent=E.anuncioTexto||'¿Quieres una invitación así? Escríbeme';
  a.href='https://wa.me/'+E.anuncioWhatsapp+'?text='+encodeURIComponent('Hola, vi la invitación de '+(E.titulo||'una fiesta')+' y quiero una para mi evento.');$('anuncio').hidden=false}
-$('rsvp').addEventListener('submit',e=>{e.preventDefault();const name=$('name').value.trim(),nota=$('nota').value.trim(),msg=$('msg');
+// Si la hoja no confirma que guardó, el invitado manda su respuesta por WhatsApp
+function fallo(texto){const msg=$('msg');
+ if(!E.whatsapp){msg.textContent='No se pudo guardar tu respuesta. Intenta otra vez en un rato.';return}
+ msg.textContent='No se pudo guardar tu respuesta. Mándala por WhatsApp para que no se pierda:';
+ $('falloLink').href='https://wa.me/'+E.whatsapp+'?text='+encodeURIComponent(texto);$('fallo').hidden=false}
+$('rsvp').addEventListener('submit',e=>{e.preventDefault();$('fallo').hidden=true;const name=$('name').value.trim(),nota=$('nota').value.trim(),msg=$('msg');
  if(!name){msg.textContent='Escribe el nombre de tu familia para confirmar.';$('name').focus();return}
  const cancion=att==='si'&&E.encuestaCanciones!==false?$('cancion').value.trim():'';
  const tel=att==='si'&&E.pidoWhatsapp!==false?telLimpio($('telefono').value):'';
@@ -548,10 +555,11 @@ $('rsvp').addEventListener('submit',e=>{e.preventDefault();const name=$('name').
  const n=att==='si'?Math.max(1,parseInt($('num').value,10)||1):0;const ev=(E.titulo||'la fiesta')+(E.dia?' ('+E.dia+')':'');
  const text=att==='si'?`Hola, somos ${name} y ahí les caemos a ${ev}. Vamos ${n}.`+(cancion?` Canción que no puede faltar: ${cancion}.`:''):`Hola, somos ${name}. No podremos ir a ${ev}, que se la pasen muy bien.`;
  if(E.hoja){const btn=$('enviar');btn.disabled=true;msg.textContent='Guardando tu respuesta…';
-  fetch(E.hoja,{method:'POST',mode:'no-cors',body:new URLSearchParams({evento:E.evento||'sin-evento',cooperacion:String(Number(E.cooperacion)||0),familia:name,respuesta:att==='si'?'Va':'No va',cuantos:String(n),mensaje:nota,cancion:cancion,telefono:tel})})
-   .then(()=>{msg.textContent=att==='si'?`¡Gracias! Quedó apuntado: ${name}, van ${n}.`:'Gracias, quedó apuntado. Los vamos a extrañar.';if(att==='si')botonesDespues();anuncio()})
-   .catch(()=>{msg.textContent='No se pudo guardar. Revisa tu internet y vuelve a tocar Confirmar.'})
-   .finally(()=>{btn.disabled=false});return}
+  const ctl=new AbortController(),tope=setTimeout(()=>ctl.abort(),20000);
+  fetch(E.hoja,{method:'POST',body:new URLSearchParams({evento:E.evento||'sin-evento',cooperacion:String(Number(E.cooperacion)||0),familia:name,respuesta:att==='si'?'Va':'No va',cuantos:String(n),mensaje:nota,cancion:cancion,telefono:tel}),signal:ctl.signal})
+   .then(r=>r.text()).then(t=>{if(t.trim()!=='ok')throw new Error('hoja');msg.textContent=att==='si'?`¡Gracias! Quedó apuntado: ${name}, van ${n}.`:'Gracias, quedó apuntado. Los vamos a extrañar.';if(att==='si')botonesDespues();anuncio()})
+   .catch(()=>fallo(text+(nota?' '+nota:'')))
+   .finally(()=>{clearTimeout(tope);btn.disabled=false});return}
  if(!E.whatsapp){msg.textContent='Todavía no están conectadas las confirmaciones. Tu respuesta sería: "'+text+'"';return}
  const a=document.createElement('a');a.href='https://wa.me/'+E.whatsapp+'?text='+encodeURIComponent(text);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
  msg.textContent='Abriendo WhatsApp…';if(att==='si')botonesDespues();anuncio()});
