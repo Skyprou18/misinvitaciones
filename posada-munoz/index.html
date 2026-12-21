@@ -30,6 +30,18 @@ var EVENTO = {
   tituloCuenta: 'Se prenden las velitas en',
   textoHoy:  'Hoy es la posada',
 
+  // Itinerario: cada línea es ['hora en 24 h', 'cómo se ve la hora', 'qué pasa', 'detalle', 'dibujo'],
+  // Dibujos: 'gorro', 'estrella', 'cena', 'pinata'. Deja itinerario: [] para quitarlo.
+  tituloItinerario: 'Así va la noche',
+  notaItinerario:   'Desliza las tarjetas o toca un farolito.',
+  itinerario: [
+    ['17:00', '5:00 p. m.', 'Inicio de la posada', 'Recepción de invitados, música y convivencia.', 'gorro'],
+    ['19:30', '7:30 p. m.', 'Actividad / entretenimiento', 'Dinámica, convivencia y ambiente navideño.', 'estrella'],
+    ['20:00', '8:00 p. m.', 'Cena', '¡A disfrutar de la cena!', 'cena'],
+    ['21:00', '9:00 p. m.', 'Piñata', '¡Que comience la diversión!', 'pinata'],
+  ],
+  cierreItinerario: '¡A disfrutar de una noche llena de alegría, convivencia y espíritu navideño!',
+
   // Música: 'noche-de-paz' (viene incluida) o el link de un archivo .mp3
   musica:      'noche-de-paz',
   botonMusica: 'Tocar villancico',
@@ -247,6 +259,39 @@ form .btn:disabled{opacity:.6}
 .cierre .disp{font-size:clamp(48px,14vw,80px);margin:0;color:var(--rojo);line-height:1;text-shadow:3px 3px 0 var(--oro)}
 .cierre p{margin:6px 0 0;font:700 26px Caveat,cursive}
 
+/* ---------- Itinerario: tarjetas que se deslizan + farolitos ---------- */
+.cuerda{position:relative;height:104px;margin:0 2px 4px}
+.cuerda svg{position:absolute;left:0;top:0;width:100%;height:40px}
+.mini{position:absolute;top:0;width:70px;margin-left:-35px;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;color:var(--tinta);-webkit-tap-highlight-color:transparent}
+.mini .hilo{display:block;width:2px;height:var(--h);background:#b59a6a}
+.mini .cuerpo{position:relative;width:34px;height:40px;border-radius:44%;border:2px solid var(--tinta);background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 2px,transparent 2px 8px),#e9e0cf;transition:background .35s,box-shadow .35s,transform .35s}
+.mini small{font:800 12px/1.1 Outfit,sans-serif;margin-top:5px;white-space:nowrap;opacity:.7;transition:opacity .3s}
+.mini[aria-current=true] .cuerpo{background:repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 2px,transparent 2px 8px),radial-gradient(circle at 50% 45%,#fff7d0,var(--c) 62%);box-shadow:0 0 22px 6px color-mix(in srgb,var(--c) 65%,transparent);transform:scale(1.18)}
+.mini[aria-current=true] small{opacity:1}
+.mini:focus-visible{outline:3px solid var(--naranja);outline-offset:3px;border-radius:10px}
+.pista{position:relative;list-style:none;margin:0 -20px;padding:14px 20px 20px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;overscroll-behavior-x:contain}
+.pista::-webkit-scrollbar{display:none}
+.parada{position:relative;flex:0 0 min(80%,400px);scroll-snap-align:center;background:#fff;border:3px solid var(--tinta);border-radius:24px;padding:20px 18px 22px;box-shadow:0 7px 0 var(--c);text-align:center;cursor:pointer;transition:transform .35s,opacity .35s;-webkit-tap-highlight-color:transparent;user-select:none}
+.parada:not(.activa){transform:scale(.93);opacity:.75}
+.parada .num{position:absolute;top:12px;left:12px;font:800 13px Outfit,sans-serif;background:var(--papel);border:2px solid var(--tinta);border-radius:999px;padding:1px 10px}
+.parada .estado{position:absolute;top:12px;right:12px;font:800 13px Outfit,sans-serif;border:2px solid var(--tinta);border-radius:999px;padding:1px 10px}
+.parada .estado.ahora{background:var(--verde);color:#fff}
+.parada .estado.ya{background:#ece6da;color:#5d5470}
+.parada .icono{width:104px;height:104px;margin:8px auto 10px;border-radius:50%;border:4px solid var(--oro);background:radial-gradient(circle at 50% 40%,#fff,var(--papel));display:grid;place-items:center;box-shadow:0 0 0 4px #fff,0 0 0 6px color-mix(in srgb,var(--oro) 45%,transparent)}
+.parada .icono svg{width:72px;height:72px;overflow:visible}
+.parada .hora{font:400 clamp(36px,10vw,44px)/1 'Bagel Fat One',Outfit,sans-serif;color:var(--rojo)}
+.parada h3{margin:8px 0 6px;font-size:21px;line-height:1.15;color:var(--tinta)}
+.parada p{margin:0;color:#5d5470}
+.parada .toca{display:block;margin-top:10px;font:700 20px/1 Caveat,cursive;color:var(--verde)}
+.itin-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:2px}
+.flecha{width:52px;height:52px;border-radius:50%;border:3px solid var(--tinta);background:var(--oro);color:var(--tinta);font:800 26px/1 Outfit,sans-serif;box-shadow:0 4px 0 var(--tinta);cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.flecha:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tinta)}
+.flecha:disabled{opacity:.35;cursor:default}
+.flecha:focus-visible{outline:3px solid var(--naranja);outline-offset:4px}
+#itCuenta{font-weight:800;min-width:56px;text-align:center}
+.itin-cierre{text-align:center;font-size:clamp(26px,7vw,32px);line-height:1.1;color:var(--rojo);margin:22px 0 0}
+.dulce{position:fixed;z-index:40;pointer-events:none;width:10px;height:10px;border-radius:3px}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -304,6 +349,19 @@ form .btn:disabled{opacity:.6}
     <p class="musica"><button class="btn" id="play" type="button" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span id="playtxt" data-t="botonMusica"></span></button></p>
   </section>
 
+  <section id="secItin">
+    <h2 class="disp" data-t="tituloItinerario"></h2>
+    <p class="sub" data-t="notaItinerario"></p>
+    <div class="cuerda" id="cuerda"></div>
+    <ol class="pista" id="pista" aria-label="Itinerario de la noche"></ol>
+    <div class="itin-nav">
+      <button class="flecha" id="itAnt" type="button" aria-label="Anterior">&lsaquo;</button>
+      <span id="itCuenta" aria-live="polite"></span>
+      <button class="flecha" id="itSig" type="button" aria-label="Siguiente">&rsaquo;</button>
+    </div>
+    <p class="itin-cierre mano" data-t="cierreItinerario"></p>
+  </section>
+
   <section>
     <h2 class="disp" data-t="tituloFoto"></h2>
     <figure class="polaroid" id="fotoBox">
@@ -338,7 +396,6 @@ form .btn:disabled{opacity:.6}
     </div>
     <div class="golpes" aria-hidden="true"><i></i><i></i><i></i></div>
     <p id="salud" role="status"></p>
-  </section>
   </section>
 
   <section>
@@ -410,6 +467,57 @@ const target=new Date(E.fechaHora).getTime();
 function tick(){let t=Math.max(0,target-Date.now());const d=Math.floor(t/864e5);t-=d*864e5;const h=Math.floor(t/36e5);t-=h*36e5;const m=Math.floor(t/6e4);t-=m*6e4;
  $('d').textContent=d;$('h').textContent=h;$('m').textContent=m;$('s').textContent=Math.floor(t/1e3);if(target<=Date.now())$('done').style.display='block'}
 tick();setInterval(tick,1000);
+
+// Itinerario: tarjetas que se deslizan, farolitos que marcan la que va, y "Ahorita" según la hora
+(function(){const L=E.itinerario||[],sec=$('secItin');if(!L.length){sec.hidden=true;return}
+ const pista=$('pista'),cuerda=$('cuerda'),n=L.length,cols=[col('rojo'),col('oro'),col('verde'),col('naranja'),'#e94fa0'];
+ const ICON={
+  gorro:'<path d="M14 58C18 30 34 12 56 14c8 1 12 8 10 16-6-6-12-6-16 0-6 10-8 20-8 28z" fill="#e2322f" stroke="#1a1530" stroke-width="3" stroke-linejoin="round"/><rect x="8" y="54" width="44" height="13" rx="6.5" fill="#fff" stroke="#1a1530" stroke-width="3"/><circle cx="64" cy="32" r="8" fill="#fff" stroke="#1a1530" stroke-width="3"/>',
+  estrella:'<path d="M36 5l9 20 22 2-17 14 5 22-19-12-19 12 5-22L5 27l22-2z" fill="#ffc93c" stroke="#1a1530" stroke-width="3" stroke-linejoin="round"/><path d="M36 14l5 13" stroke="#fff6c9" stroke-width="3" stroke-linecap="round"/>',
+  cena:'<circle cx="36" cy="38" r="22" fill="#fff" stroke="#1a1530" stroke-width="3"/><circle cx="36" cy="38" r="13" fill="#fbf1de" stroke="#d9a21c" stroke-width="3"/><path d="M6 14v16M2 14v10a4 4 0 008 0V14M6 30v32" fill="none" stroke="#1a1530" stroke-width="3" stroke-linecap="round"/><path d="M66 62V14c-6 4-8 14-8 24h8" fill="#ffc93c" stroke="#1a1530" stroke-width="3" stroke-linejoin="round"/>',
+  pinata:'<path d="M36 6v8" stroke="#1a1530" stroke-width="2.5"/>'+[0,1,2,3,4,5,6].map(k=>{const a=k/7*Math.PI*2-Math.PI/2,x=36+Math.cos(a)*30,y=40+Math.sin(a)*30,bx=36+Math.cos(a)*14,by=40+Math.sin(a)*14,c=['#e2322f','#ffc93c','#1f9e72','#ff8a1e','#e94fa0','#3b7be2','#8a4fe9'][k];return `<path d="M${(bx+Math.cos(a+1.57)*7).toFixed(1)} ${(by+Math.sin(a+1.57)*7).toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}L${(bx-Math.cos(a+1.57)*7).toFixed(1)} ${(by-Math.sin(a+1.57)*7).toFixed(1)}z" fill="${c}" stroke="#1a1530" stroke-width="2.5" stroke-linejoin="round"/><path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(a)*6).toFixed(1)} ${(Math.sin(a)*6+5).toFixed(1)}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`}).join('')+'<circle cx="36" cy="40" r="15" fill="#fbf1de" stroke="#1a1530" stroke-width="3"/><path d="M27 37h18M27 44h18" stroke="#e2322f" stroke-width="3"/>'
+ };
+ const BAILE={gorro:[{transform:'rotate(0)'},{transform:'rotate(-14deg)'},{transform:'rotate(12deg)'},{transform:'rotate(-6deg)'},{transform:'rotate(0)'}],
+  estrella:[{transform:'rotate(0) scale(1)'},{transform:'rotate(200deg) scale(1.25)',offset:.6},{transform:'rotate(360deg) scale(1)'}],
+  cena:[{transform:'translateY(0)'},{transform:'translateY(-12px)'},{transform:'translateY(0)'},{transform:'translateY(-6px)'},{transform:'translateY(0)'}],
+  pinata:[{transform:'rotate(0)'},{transform:'rotate(22deg)'},{transform:'rotate(-18deg)'},{transform:'rotate(10deg)'},{transform:'rotate(0)'}]};
+ // Horas reales de cada parada, con el día y la zona horaria de fechaHora
+ const base=String(E.fechaHora||'').slice(0,10),zona=(String(E.fechaHora||'').match(/(Z|[+-]\d\d:\d\d)$/)||['-06:00'])[0];
+ const ini=L.map(r=>Date.parse(base+'T'+r[0]+':00'+zona));
+ // El cable con un farolito por parada
+ cuerda.innerHTML='<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M-2 4 Q50 34 102 4" fill="none" stroke="#b59a6a" stroke-width=".7" vector-effect="non-scaling-stroke"/></svg>';
+ const minis=[],cards=[];
+ L.forEach((r,i)=>{const t=(i+.5)/n,y=(1-t)*(1-t)*4+2*t*(1-t)*34+t*t*4,c=cols[i%cols.length];
+  const b=document.createElement('button');b.type='button';b.className='mini';b.style.left=(t*100)+'%';b.style.setProperty('--c',c);b.style.setProperty('--h',Math.round(y*40/40)+'px');
+  b.setAttribute('aria-label',r[1]+', '+r[2]);b.innerHTML='<span class="hilo"></span><span class="cuerpo"></span><small></small>';b.querySelector('small').textContent=r[1];
+  b.addEventListener('click',()=>ir(i));cuerda.appendChild(b);minis.push(b);
+  const li=document.createElement('li');li.className='parada';li.style.setProperty('--c',c);li.setAttribute('aria-label',r[1]+'. '+r[2]+'. '+(r[3]||''));
+  li.innerHTML='<span class="num"></span><span class="estado" hidden></span><div class="icono" aria-hidden="true"><svg viewBox="0 0 72 72"></svg></div><div class="hora"></div><h3></h3><p></p><span class="toca" aria-hidden="true">Tócala</span>';
+  li.querySelector('.num').textContent=(i+1)+' de '+n;li.querySelector('svg').innerHTML=ICON[r[4]]||ICON.estrella;
+  li.querySelector('.hora').textContent=r[1];li.querySelector('h3').textContent=r[2];li.querySelector('p').textContent=r[3]||'';
+  li.addEventListener('click',()=>{if(i!==act){ir(i);return}baila(li,r[4])});pista.appendChild(li);cards.push(li)});
+ let act=-1;
+ function marca(i){if(i===act)return;act=i;cards.forEach((c,k)=>c.classList.toggle('activa',k===i));minis.forEach((m,k)=>m.setAttribute('aria-current',k===i?'true':'false'));
+  $('itCuenta').textContent=(i+1)+' de '+n;$('itAnt').disabled=i===0;$('itSig').disabled=i===n-1}
+ function ir(i,suave=true){i=Math.max(0,Math.min(n-1,i));const c=cards[i];pista.scrollTo({left:c.offsetLeft-(pista.clientWidth-c.offsetWidth)/2,behavior:suave&&!quieto?'smooth':'auto'});marca(i)}
+ let raf=0;pista.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const mid=pista.scrollLeft+pista.clientWidth/2;let best=0,dist=1e9;
+  cards.forEach((c,k)=>{const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<dist){dist=d;best=k}});marca(best)})},{passive:true});
+ $('itAnt').addEventListener('click',()=>ir(act-1));$('itSig').addEventListener('click',()=>ir(act+1));
+ function baila(li,tipo){const s=li.querySelector('.icono svg');if(s.animate)s.animate(BAILE[tipo]||BAILE.cena,{duration:tipo==='estrella'?900:700,easing:'ease-in-out'});
+  if(tipo==='pinata'||tipo==='estrella')dulces(li.querySelector('.icono'))}
+ function dulces(el){if(quieto)return;const r=el.getBoundingClientRect(),x0=r.left+r.width/2,y0=r.top+r.height/2;
+  for(let k=0;k<24;k++){const d=document.createElement('div');d.className='dulce';d.style.left=x0+'px';d.style.top=y0+'px';d.style.background=cols[k%cols.length];if(k%3==0)d.style.borderRadius='50%';document.body.appendChild(d);
+   if(!d.animate){d.remove();continue}const dx=(Math.random()-.5)*260,up=60+Math.random()*120,fall=180+Math.random()*200;
+   d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${dx*.5}px,${-up}px) rotate(200deg)`,opacity:1,offset:.35},{transform:`translate(${dx}px,${fall}px) rotate(540deg)`,opacity:0}],{duration:1300+Math.random()*700,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>d.remove()}}
+ // "Ahorita" / "Ya pasó" solo durante la fiesta; antes y después las tarjetas se ven normales
+ function horas(primera){const now=Date.now(),fin=(ini[n-1]||0)+3*36e5;let cur=-1;
+  if(ini.every(x=>!isNaN(x))&&now>=ini[0]&&now<fin)ini.forEach((x,k)=>{if(now>=x)cur=k});
+  cards.forEach((c,k)=>{const e=c.querySelector('.estado');if(cur<0){e.hidden=true;return}e.hidden=false;
+   if(k===cur){e.textContent='Ahorita';e.className='estado ahora'}else if(k<cur){e.textContent='Ya pasó';e.className='estado ya'}else e.hidden=true});
+  if(primera)requestAnimationFrame(()=>ir(Math.max(cur,0),false))}
+ horas(true);setInterval(()=>horas(false),30000);
+ addEventListener('resize',()=>ir(act,false));
+})();
 
 // El caguamón: tres agitadas, sale volando la corcholata y brota la espuma
 {const s=$('cheve'),et=String(E.etiquetaCheve||'').replace(/[<>&"]/g,'');
