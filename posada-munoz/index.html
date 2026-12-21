@@ -17,7 +17,7 @@ var EVENTO = {
   // Pantalla de entrada: una puerta que se toca para "pedir posada"
   puertaLetrero: 'Familia Muñoz',
   puertaTexto:   'En nombre del cielo, os pido posada',
-  puertaBoton:   'Tocar la puerta',
+  puertaBoton:   'Toca la puerta',
   puertaNota:    'Súbele al volumen',
 
   // Encabezado
@@ -137,6 +137,15 @@ button,input,textarea{font:inherit}
 .puerta.abre .corona,.puerta.abre .letrero,.puerta.abre .pie-puerta{opacity:0}
 .puerta.fuera{opacity:0;transition:opacity .7s .2s;pointer-events:none}
 .puerta.fuera .marco{transform:scale(1.7);transition:transform 1s ease-in}
+.puerta{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.puerta:not(.toc) .marco{animation:llamar 2.4s ease-in-out infinite}
+@keyframes llamar{50%{filter:drop-shadow(0 0 22px rgba(255,205,120,.8))}}
+.puerta:not(.toc) .marco:active{transform:scale(.985)}
+.marco:focus-visible{outline:3px solid var(--naranja);outline-offset:6px}
+.pista-toca{margin:0;font:700 28px/1 Caveat,cursive;color:#ffe4a6}
+.pista-toca .mano{display:inline-block;animation:dedo 1.2s ease-in-out infinite}
+@keyframes dedo{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion: reduce){.puerta:not(.toc) .marco,.pista-toca .mano{animation:none}}
 
 /* ---------- Escena de noche ---------- */
 .escena{position:relative;background:linear-gradient(#0b0f33,var(--noche) 55%,#2b2463);color:#fff;padding:0 0 0;overflow:hidden;isolation:isolate}
@@ -297,7 +306,7 @@ form .btn:disabled{opacity:.6}
 </head>
 <body>
 <div class="puerta" id="puerta">
-  <div class="marco" id="marco">
+  <div class="marco" id="marco" role="button" tabindex="0">
     <div class="luzpuerta"></div>
     <div class="hoja izq"></div><div class="hoja der"></div>
     <svg class="corona" viewBox="0 0 200 200" aria-hidden="true" id="corona"></svg>
@@ -305,7 +314,7 @@ form .btn:disabled{opacity:.6}
   </div>
   <div class="pie-puerta">
     <p class="canto" data-t="puertaTexto"></p>
-    <button class="btn" id="abrir" type="button" data-t="puertaBoton"></button>
+    <p class="pista-toca" aria-hidden="true"><span class="mano">👆</span> <span data-t="puertaBoton"></span></p>
     <small data-t="puertaNota"></small>
   </div>
 </div>
@@ -566,9 +575,13 @@ function pause(){if(!mp3){stop();return}if(aud)aud.pause();on=false;pt.textConte
 pb.addEventListener('click',()=>on?pause():play());
 
 // Puerta: toc, toc, toc... y se abre
-$('abrir').addEventListener('click',()=>{const p=$('puerta');$('abrir').disabled=true;if(!on)play();
+let abierta=false;
+function abrirPuerta(){if(abierta)return;abierta=true;const p=$('puerta');if(!on)play();
  if(quieto){p.remove();return}
- p.classList.add('toc');setTimeout(()=>{p.classList.add('abre')},1300);setTimeout(()=>{p.classList.add('fuera')},2500);setTimeout(()=>p.remove(),3400)});
+ p.classList.add('toc');setTimeout(()=>{p.classList.add('abre')},1300);setTimeout(()=>{p.classList.add('fuera')},2500);setTimeout(()=>p.remove(),3400)}
+$('puerta').addEventListener('click',abrirPuerta);
+$('marco').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrirPuerta()}});
+$('marco').setAttribute('aria-label',(E.puertaBoton||'Toca la puerta')+' para abrir la invitación');
 
 // Confirmar asistencia
 let att='si';const segs=document.querySelectorAll('.seg button');
