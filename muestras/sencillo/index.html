@@ -21,7 +21,8 @@ var EVENTO={
 <style>
 :root{--cielo:#8fd3e8;--cielo2:#d9f1ef;--crema:#fffaf0;--tinta:#23344d;--coral:#e8503f;--sol:#ffc42e;--hoja:#2f8f5b;--suave:#53627a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100svh;color:var(--tinta);font:600 17px/1.5 Nunito,system-ui,sans-serif;background:linear-gradient(var(--cielo),var(--cielo2) 55%,#bfe3a6 55.2%,#8cc873);background-attachment:fixed;display:grid;place-items:center;padding:0 16px 120px;overflow-x:clip}
+html{background:#8cc873}
+body{margin:0;min-height:100svh;color:var(--tinta);font:600 17px/1.5 Nunito,system-ui,sans-serif;background:linear-gradient(var(--cielo),var(--cielo2) 55%,#bfe3a6 55.2%,#8cc873);background-attachment:fixed;display:grid;place-items:center;padding:0 16px 130px;overflow-x:clip}
 .nube{position:fixed;width:120px;height:36px;border-radius:40px;background:#fff;opacity:.85;z-index:-1;animation:pasa 40s linear infinite}
 .nube::before{content:"";position:absolute;left:24px;top:-26px;width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:32px 12px 0 -6px #fff}
 @keyframes pasa{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 160px))}}

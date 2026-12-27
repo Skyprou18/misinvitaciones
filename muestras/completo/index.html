@@ -36,8 +36,8 @@ h1,h2,.g{font-family:Gloock,serif;font-weight:400}
 .i .aldaba{right:12px}.d .aldaba{left:12px}
 .entrada:not(.abre) .aldaba{animation:toca 2.2s ease-in-out infinite;transform-origin:50% 0}
 @keyframes toca{0%,60%,100%{transform:none}70%{transform:rotate(16deg)}80%{transform:rotate(-12deg)}90%{transform:rotate(6deg)}}
-.placa{position:absolute;left:50%;top:30%;transform:translateX(-50%);z-index:3;width:150px;height:150px;border-radius:50%;background:var(--crema);display:grid;place-content:center;text-align:center;box-shadow:0 0 0 4px var(--oro),0 0 0 12px var(--agave),0 0 0 14px var(--oro),0 10px 20px #0006;font:400 60px/.8 Italianno,cursive;transition:opacity .4s}
-.bug{position:absolute;z-index:4;pointer-events:none;width:62vw;max-width:330px}
+.placa{position:absolute;left:50%;top:30%;transform:translateX(-50%);z-index:3;width:150px;height:150px;border-radius:50%;background:var(--crema);display:grid;place-content:center;text-align:center;box-shadow:0 0 0 4px var(--oro),0 0 0 12px var(--agave),0 0 0 14px var(--oro),0 10px 20px #0006;font:400 52px/.8 Italianno,cursive;transition:opacity .4s}
+.bug{overflow:visible;position:absolute;z-index:4;pointer-events:none;width:62vw;max-width:330px}
 .bug.a{left:-30px;top:-20px}.bug.b{right:-30px;top:-20px;transform:scaleX(-1)}
 .dice{position:absolute;left:16px;right:16px;bottom:5svh;text-align:center;color:#fff6e4;transition:opacity .4s}
 .dice b{display:block;font:400 46px/1 Italianno,cursive}
@@ -53,7 +53,7 @@ h1,h2,.g{font-family:Gloock,serif;font-weight:400}
 .nom p{margin:0;font-weight:600}
 h1{margin:14px 0 10px;font-size:clamp(62px,18.5vw,118px);line-height:.92}
 h1 i{display:block;font:400 .72em/.8 Italianno,cursive;color:var(--oro)}
-.nom .f2{font-size:21px;font-weight:800}
+.nom .f2{margin-top:22px;font-size:21px;font-weight:800}
 main{max-width:600px;margin:0 auto;padding:0 18px 130px}
 section{margin-top:84px;text-align:center}
 h2{margin:0 0 8px;font-size:clamp(36px,10vw,50px);line-height:1.05;color:var(--barro2)}
@@ -71,6 +71,12 @@ h2{margin:0 0 8px;font-size:clamp(36px,10vw,50px);line-height:1.05;color:var(--b
 .paso svg{width:120px;height:120px}.paso .hr{font:400 50px/1 Gloock,serif;color:var(--oro);margin:14px 0 0}.paso b{font-size:23px}.paso p{margin:6px 0 0}
 .pts{display:flex;justify-content:center;gap:4px}.pts button{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
 .pts button::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--barro)}.pts button[aria-current=true]::before{background:var(--barro)}
+/* Historia */
+.hist{display:grid;gap:26px;margin-top:22px}
+.hi{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;text-align:left;margin:0}
+.hi:nth-child(even) svg{order:2}.hi:nth-child(even){text-align:right}
+.hi svg{width:100%;display:block;border:9px solid #fff;box-shadow:0 10px 22px #2b1f2a33;transform:rotate(-2deg)}.hi:nth-child(even) svg{transform:rotate(2deg)}
+.hi b{display:block;font:400 25px/1.15 Gloock,serif}
 /* Lugares */
 .lug{display:grid;gap:14px;text-align:left}
 .lu{display:grid;grid-template-columns:92px 1fr;gap:18px;align-items:center}
@@ -130,7 +136,6 @@ input{min-height:52px;padding:10px 14px;border-radius:10px;border:2px solid #c9a
     <path d="M96 330V196h428v134z" fill="#c98454"/><path d="M84 184h452v18H84z" fill="#a55234"/>
     <path d="M264 184v-44a46 46 0 0 1 92 0v44z" fill="#c98454"/><path d="M290 178v-32a20 20 0 0 1 40 0v32z" fill="#3a2333"/><path d="M301 152h18l5 20h-28z" fill="#f0bf62"/><path d="M310 92v-22M301 79h18" stroke="#f3dcb4" stroke-width="5"/>
     <g fill="#ffd58a"><path d="M122 330v-64a30 30 0 0 1 60 0v64zM202 330v-64a30 30 0 0 1 60 0v64zM358 330v-64a30 30 0 0 1 60 0v64zM438 330v-64a30 30 0 0 1 60 0v64z"/><path d="M280 330v-70a30 30 0 0 1 60 0v70z" fill="#fff0c4"/></g>
-    <g fill="#8a3826"><circle cx="152" cy="330" r="20"/><path d="M140 312a12 12 0 0 1 24 0z" fill="#3b2230"/><circle cx="388" cy="334" r="18"/></g>
     <g id="macetas"></g>
   </svg>
 </header>
@@ -138,6 +143,11 @@ input{min-height:52px;padding:10px 14px;border-radius:10px;border:2px solid #c9a
   <section><h2>Falta poquito</h2><p class="sub">Ya apartamos la fecha, ahora apártala tú.</p>
     <div class="cd"><div><b id="d">0</b><small>días</small></div><div><b id="h">0</b><small>horas</small></div><div><b id="m">0</b><small>min</small></div><div><b id="s">0</b><small>seg</small></div></div>
     <button class="musica" id="play" type="button" aria-pressed="false">Escuchar la canción</button></section>
+  <section><h2>Cómo llegamos aquí</h2><p class="sub">En la tuya van sus fotos y su historia.</p><div class="hist">
+    <figure class="hi"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M0 0h200v200H0z" fill="#f0bf62"/><path d="M0 138h200v62H0z" fill="#8a3826"/><path d="M34 84h52v40a18 18 0 0 1-18 18H52a18 18 0 0 1-18-18z" fill="#f8efe0"/><path d="M86 94h8a12 12 0 0 1 0 26h-8" fill="none" stroke="#f8efe0" stroke-width="7"/><path d="M114 84h52v40a18 18 0 0 1-18 18h-16a18 18 0 0 1-18-18z" fill="#3f6152"/><path d="M114 94h-8a12 12 0 0 0 0 26" fill="none" stroke="#3f6152" stroke-width="7"/><path d="M52 70q-8-12 0-22t0-20M68 70q-8-12 0-22t0-20M132 70q-8-12 0-22t0-20M148 70q-8-12 0-22t0-20" fill="none" stroke="#fff6e4" stroke-width="5" stroke-linecap="round"/></svg><figcaption><b>Un café que duró cuatro horas</b>Barrio Antiguo, 2021</figcaption></figure>
+    <figure class="hi"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M0 0h200v200H0z" fill="#d9785a"/><circle cx="146" cy="58" r="24" fill="#f0bf62"/><path d="M0 130L40 92 66 74 84 90 104 58 122 70 160 112 200 126V200H0z" fill="#4a3157"/><path d="M84 200Q96 160 70 142t40-32" fill="none" stroke="#f8efe0" stroke-width="7" stroke-dasharray="12 10" stroke-linecap="round"/><path d="M104 58V30l22 8-22 9" fill="#cf3f7c" stroke="#fff6e4" stroke-width="3"/></svg><figcaption><b>La subida al cerro</b>Diego dice que no se cansó</figcaption></figure>
+    <figure class="hi"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M0 0h200v200H0z" fill="#3f6152"/><circle cx="100" cy="122" r="46" fill="none" stroke="#f0bf62" stroke-width="13"/><path d="M72 46h56l18 22-46 44-46-44z" fill="#f8efe0"/><path d="M54 68h92M84 46l-8 22 24 44 24-44-8-22" fill="none" stroke="#9fb8ab" stroke-width="4" stroke-linejoin="round"/><g fill="#f0bf62"><path d="M36 28l4 11 11 4-11 4-4 11-4-11-11-4 11-4zM168 120l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/></g></svg><figcaption><b>Dijo que sí</b>Antes de que terminara la pregunta</figcaption></figure>
+  </div></section>
   <section><h2>Así va la noche</h2><p class="sub">Desliza para ver cada momento.</p><div class="iti" id="iti" tabindex="0" aria-label="Itinerario"></div><div class="pts" id="pts"></div></section>
   <section><h2>Dónde es</h2><div class="lug" id="lug" style="margin-top:22px"></div><div class="dos"><a class="btn l" id="mapa" target="_blank" rel="noopener">Ver cómo llegar</a><a class="btn" id="cal" target="_blank" rel="noopener">Guardar en mi calendario</a></div></section>
   <section><h2>Un brindis</h2><p class="sub">Toca las copas.</p>

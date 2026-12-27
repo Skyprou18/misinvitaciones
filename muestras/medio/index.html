@@ -37,7 +37,9 @@ button{font:inherit;color:inherit}
 .atras{background:#4d0c22}
 .carta{position:absolute;left:6%;right:6%;top:6%;bottom:6%;background:var(--papel);border-radius:4px;display:grid;place-content:center;transition:transform 1s .55s cubic-bezier(.2,.8,.2,1);box-shadow:inset 0 0 0 5px var(--papel),inset 0 0 0 6px var(--oro)}
 .carta b{font:400 54px/1 'Pinyon Script',cursive}.carta small{font:500 20px 'Cormorant',serif}
-.frente{background:linear-gradient(to top right,var(--vino2) 49.7%,transparent 50%) left/50% 100% no-repeat,linear-gradient(to top left,var(--vino2) 49.7%,transparent 50%) right/50% 100% no-repeat,linear-gradient(to top,#7c1c3c 52%,transparent 52%);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);box-shadow:0 20px 40px #6b143155}
+.atras{z-index:0}.carta{z-index:1}
+.frente{z-index:2;background:var(--vino2);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.frente::before{content:"";position:absolute;inset:0;background:linear-gradient(#93284b,#7c1c3c);clip-path:polygon(0 100%,50% 46%,100% 100%)}
 .sombra{position:absolute;inset:auto 4% -14px;height:26px;border-radius:50%;background:#6b143144;filter:blur(12px)}
 .solapa{bottom:auto;height:62%;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(#a03157,#7c1c3c);transform-origin:top;transition:transform .7s ease-in;z-index:3}
 .lacre{position:absolute;left:50%;top:60%;width:74px;height:74px;margin:-37px 0 0 -37px;z-index:4;transition:opacity .3s,transform .3s}
@@ -97,7 +99,7 @@ h2{font:400 54px/1 'Pinyon Script',cursive;margin:0 0 18px}
   <p class="frase" data-t="frase"></p><p class="fechota" id="fecha"></p>
 </header>
 <main>
-  <section style="margin-top:20px"><h2>Ya casi</h2>
+  <section style="margin-top:44px"><h2>Ya casi</h2>
     <div class="cd"><div><b id="d">0</b><small>días</small></div><div><b id="h">0</b><small>horas</small></div><div><b id="m">0</b><small>min</small></div><div><b id="s">0</b><small>seg</small></div></div>
     <button class="musica" id="play" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="ptxt">Escuchar el vals</span></button></section>
   <section><h2>Mis momentos</h2><div class="galeria" id="gal" tabindex="0" aria-label="Galería de fotos"></div><p class="nota" id="ngal">Desliza. Aquí van tus fotos.</p></section>
