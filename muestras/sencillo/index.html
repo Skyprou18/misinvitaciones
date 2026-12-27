@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cumple de Emilia · muestra del paquete Sencillo</title>
+<meta name="description" content="Invitación digital de muestra: fecha, hora, mapa y confirmación por WhatsApp.">
+<meta property="og:title" content="¡Emilia cumple 6!"><meta property="og:description" content="Toca para ver la invitación de muestra">
+<meta property="og:type" content="website"><meta property="og:image" content="https://skyprou18.github.io/misinvitaciones/muestras/sencillo/portada.png">
+<script>
+/* DATOS DE LA INVITACIÓN: para un cliente cambia solo lo que está entre comillas.
+   muestra: false  quita el botón "Quiero una así" y activa la fecha y el WhatsApp de verdad. */
+var EVENTO={
+  muestra:true,
+  nombre:'Emilia', edad:'6',
+  fechaHora:'2027-02-20T16:00:00-06:00', horaTexto:'4:00 de la tarde',
+  lugar:'Jardín Los Girasoles', lugarNota:'Monterrey, Nuevo León',
+  mapa:'https://www.google.com/maps/search/?api=1&query=Macroplaza+Monterrey',
+  whatsapp:'', /* WhatsApp del festejado: código de país + número */
+  vende:'19565633215', paquete:'Sencillo'
+};
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--cielo:#8fd3e8;--cielo2:#d9f1ef;--crema:#fffaf0;--tinta:#23344d;--coral:#e8503f;--sol:#ffc42e;--hoja:#2f8f5b;--suave:#53627a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100svh;color:var(--tinta);font:600 17px/1.5 Nunito,system-ui,sans-serif;background:linear-gradient(var(--cielo),var(--cielo2) 55%,#bfe3a6 55.2%,#8cc873);background-attachment:fixed;display:grid;place-items:center;padding:0 16px 120px;overflow-x:clip}
+.nube{position:fixed;width:120px;height:36px;border-radius:40px;background:#fff;opacity:.85;z-index:-1;animation:pasa 40s linear infinite}
+.nube::before{content:"";position:absolute;left:24px;top:-26px;width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:32px 12px 0 -6px #fff}
+@keyframes pasa{from{transform:translateX(-160px)}to{transform:translateX(calc(100vw + 160px))}}
+.guia{width:min(440px,100%);height:84px;display:block;overflow:visible}
+.guia g{transform-box:fill-box;transform-origin:50% 0;animation:mece 2.6s ease-in-out infinite alternate}
+.guia g:nth-of-type(even){animation-delay:-1.3s}
+@keyframes mece{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.todo{width:min(430px,100%);display:grid;justify-items:center}
+.card{position:relative;width:100%;background:var(--crema);border-radius:30px;padding:26px 22px 28px;text-align:center;box-shadow:0 0 0 7px #fff,0 0 0 11px var(--coral),0 24px 40px #23344d44;animation:sube .8s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes sube{from{opacity:0;transform:translateY(40px) scale(.96)}}
+.pre{margin:0;font-size:19px}
+h1{margin:0;font:400 clamp(72px,22vw,104px)/.95 'Lilita One',sans-serif;color:var(--coral);letter-spacing:.01em}
+h1 span{display:inline-block;animation:salta 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*.12s)}
+@keyframes salta{0%,18%,100%{transform:none}9%{transform:translateY(-14px) rotate(-3deg)}}
+.girasol{position:relative;width:210px;height:210px;margin:6px auto -6px;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.girasol .petalos{width:100%;height:100%;animation:gira 26s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.girasol b{position:absolute;inset:0;display:grid;place-content:center;font:400 68px/1 'Lilita One',sans-serif;color:#fff}
+.girasol b small{font:800 15px/1 Nunito,sans-serif}
+.girasol:active{transform:scale(.95)}
+.datos{display:grid;gap:10px;margin:20px 0 18px;text-align:left}
+.dato{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:center}
+.dato i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--c)}
+.dato svg{width:24px;height:24px}
+.dato b{display:block;font-weight:800;font-size:19px;line-height:1.25}
+.dato span{color:var(--suave);font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:10px 20px;border-radius:16px;border:0;width:100%;font:800 18px Nunito,sans-serif;text-decoration:none;cursor:pointer;margin-top:10px}
+.btn.a{background:var(--hoja);color:#fff;box-shadow:0 5px 0 #1d6540}
+.btn.b{background:var(--sol);color:var(--tinta);box-shadow:0 5px 0 #cf9410}
+.btn:active{transform:translateY(4px);box-shadow:none}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:4px}
+#aviso{margin:14px 0 0;min-height:1.5em;font-size:16px}
+.pie{margin:20px 0 0;text-align:center;font-size:14px;color:#1f3a2b}
+.quiero{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:20;white-space:nowrap;background:var(--tinta);color:#fff;text-decoration:none;font:800 17px Nunito,sans-serif;padding:15px 24px;border-radius:999px;box-shadow:0 8px 22px #23344d66}
+.papel{position:fixed;z-index:30;pointer-events:none;width:12px;height:12px;border-radius:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="nube" style="top:9%" aria-hidden="true"></div><div class="nube" style="top:30%;animation-delay:-22s;animation-duration:55s" aria-hidden="true"></div>
+<div class="todo">
+<svg class="guia" viewBox="0 0 440 84" aria-hidden="true" id="guia"></svg>
+<main class="card">
+  <p class="pre">Estás invitado a la fiesta de</p>
+  <h1 id="nombre"></h1>
+  <button class="girasol" id="girasol" type="button" aria-label="Tocar el girasol para que suelte confeti"><svg class="petalos" id="petalos" viewBox="-105 -105 210 210" aria-hidden="true"></svg><b><span id="edad"></span><small>años</small></b></button>
+  <div class="datos">
+    <div class="dato"><i style="--c:var(--coral)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><div><b id="dia"></b><span id="hora"></span></div></div>
+    <div class="dato"><i style="--c:var(--hoja)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><div><b id="lugar"></b><span id="nota"></span></div></div>
+  </div>
+  <a class="btn b" id="mapa" target="_blank" rel="noopener">Ver cómo llegar</a>
+  <button class="btn a" id="confirmar" type="button">Confirmar por WhatsApp</button>
+  <p id="aviso" role="status"></p>
+</main>
+<p class="pie" id="pie">Muestra del paquete Sencillo. Nombre, fecha y lugar inventados.</p>
+</div>
+<a class="quiero" id="quiero" target="_blank" rel="noopener">Quiero una así</a>
+<script>{
+const E=EVENTO,$=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DIAS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+// En la muestra la fecha se recorre sola (tercer sábado, dos meses adelante) para que nunca se venza
+let iso=E.fechaHora;
+if(E.muestra){const n=new Date(),d=new Date(n.getFullYear(),n.getMonth()+2,1);d.setDate(1+(6-d.getDay()+7)%7+14);iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+iso.slice(10)}
+const[y,m,dd]=iso.slice(0,10).split('-').map(Number);
+$('dia').textContent=DIAS[new Date(y,m-1,dd).getDay()]+' '+dd+' de '+MES[m-1];
+$('hora').textContent=E.horaTexto;$('lugar').textContent=E.lugar;$('nota').textContent=E.lugarNota;$('edad').textContent=E.edad;$('mapa').href=E.mapa;
+[...E.nombre].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.setProperty('--i',i);$('nombre').appendChild(s)});$('nombre').setAttribute('aria-label',E.nombre);
+const cols=['#e8503f','#ffc42e','#2f8f5b','#3d8fd1','#f28fb0'];
+{let g='<path d="M-10 6Q220 60 450 6" fill="none" stroke="#23344d" stroke-width="3"/>';for(let i=0;i<9;i++){const x=22+i*49.5,t=(x+10)/460,yy=6+108*t*(1-t);g+=`<g><path d="M${x-19} ${yy}h38l-19 42z" fill="${cols[i%5]}"/><circle cx="${x}" cy="${yy+14}" r="5" fill="#fffaf0"/></g>`}$('guia').innerHTML=g}
+{let p='';for(let i=0;i<14;i++)p+=`<ellipse cx="0" cy="-74" rx="16" ry="30" fill="${i%2?'#ffc42e':'#f5a30f'}" transform="rotate(${i*360/14})"/>`;p+='<circle r="58" fill="#7a4420"/><circle r="50" fill="#8f5228"/>';$('petalos').innerHTML=p}
+function confeti(x,yy,n){if(quieto)return;for(let i=0;i<n;i++){const g=document.createElement('i');g.className='papel';g.style.cssText=`left:${x}px;top:${yy}px;background:${cols[i%5]}`;document.body.appendChild(g);const dx=(Math.random()-.5)*340,up=80+Math.random()*180;g.animate([{transform:'none'},{transform:`translate(${dx*.6}px,${-up}px) rotate(200deg)`,offset:.35},{transform:`translate(${dx}px,420px) rotate(700deg)`,opacity:0}],{duration:1500+Math.random()*700,easing:'ease-out'}).onfinish=()=>g.remove()}}
+$('girasol').onclick=()=>{const r=$('girasol').getBoundingClientRect();confeti(r.left+r.width/2,r.top+r.height/2,45)};
+$('confirmar').onclick=()=>{if(E.muestra){$('aviso').textContent='En tu invitación, este botón le manda la respuesta a tu WhatsApp.';return}
+ open('https://wa.me/'+E.whatsapp+'?text='+encodeURIComponent('¡Hola! Confirmo que sí vamos a la fiesta de '+E.nombre+'. Somos: '),'_blank','noopener')};
+if(E.muestra)$('quiero').href='https://wa.me/'+E.vende+'?text='+encodeURIComponent('Hola, vi la muestra del paquete '+E.paquete+' y quiero una invitación para mi fiesta.');else{$('quiero').remove();$('pie').remove()}
+}</script></body></html>
